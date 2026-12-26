@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vaysse Jardinier Paysagiste | Entretien & Création de Jardins à Rodez</title>
+  <meta name="description" content="Vaysse Jardinier Paysagiste à Rodez et en Aveyron. Tonte, taille de haies, élagage, débroussaillage et aménagement extérieur. Devis gratuit au 07 86 26 92 51." />
+
+  <!-- Google Fonts : Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            forest: '#14532d',
+            forestDark: '#0d3b1f',
+            leaf: '#16a34a',
+            leafHover: '#15803d',
+            sage: '#f0fdf4',
+            earth: '#78350f',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .hero-garden {
+      background-image: linear-gradient(115deg, rgba(13, 59, 31, 0.90) 0%, rgba(20, 83, 45, 0.72) 55%, rgba(13, 59, 31, 0.45) 100%),
+                        url('https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-800 font-sans antialiased selection:bg-leaf selection:text-white">
+
+  <!-- 1. En-tête Sticky -->
+  <header id="top" class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-emerald-900/10 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <a href="#top" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-2xl bg-forest text-emerald-300 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 22V12M12 12C12 7 7 3 2 3c0 5 4 9 10 9zm0 0c0-5 5-9 10-9 0 5-4 9-10 9z" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="font-display font-extrabold text-lg sm:text-xl text-forestDark block">Vaysse Paysagiste</span>
+            <span class="text-[11px] uppercase tracking-widest text-leaf font-semibold block">Rodez &amp; Aveyron</span>
+          </div>
+        </a>
+
+        <!-- Navigation Desktop -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+          <a href="#services" class="hover:text-forest transition-colors">Services</a>
+          <a href="#engagements" class="hover:text-forest transition-colors">Engagements</a>
+          <a href="#zone" class="hover:text-forest transition-colors">Zone d'intervention</a>
+          <a href="#devis" class="hover:text-forest transition-colors">Devis gratuit</a>
+        </nav>
+
+        <!-- Bouton d'appel + Menu Mobile -->
+        <div class="flex items-center gap-3">
+          <a href="tel:0786269251" class="hidden sm:inline-flex items-center gap-2 bg-leaf hover:bg-leafHover text-white font-semibold text-sm px-5 py-2.5 rounded-full shadow-md shadow-green-700/20 transition-all hover:-translate-y-0.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+            </svg>
+            <span>07 86 26 92 51</span>
+          </a>
+
+          <button id="mobile-menu-btn" type="button" aria-label="Menu" class="md:hidden p-2.5 rounded-xl bg-sage text-forest hover:bg-emerald-100 transition-colors">
+            <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+            <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu Mobile -->
+      <div id="mobile-menu" class="hidden md:hidden pb-5 pt-2 border-t border-emerald-900/10 space-y-1.5">
+        <a href="#services" class="block px-3 py-2.5 rounded-lg text-slate-700 hover:bg-sage font-medium">Services</a>
+        <a href="#engagements" class="block px-3 py-2.5 rounded-lg text-slate-700 hover:bg-sage font-medium">Engagements</a>
+        <a href="#zone" class="block px-3 py-2.5 rounded-lg text-slate-700 hover:bg-sage font-medium">Zone d'intervention</a>
+        <a href="#devis" class="block px-3 py-2.5 rounded-lg text-slate-700 hover:bg-sage font-medium">Devis gratuit</a>
+        <a href="tel:0786269251" class="flex items-center justify-center gap-2 mt-3 bg-leaf text-white font-semibold py-3 rounded-full">
+          Appeler : 07 86 26 92 51
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Section Hero -->
+  <section class="hero-garden relative overflow-hidden text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-32 lg:py-36 relative z-10">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-emerald-200 text-xs sm:text-sm font-medium mb-6">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>Rodez &amp; Alentours (Aveyron) • Devis gratuit</span>
+        </div>
+
+        <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-[1.12] tracking-tight mb-6">
+          Entretien et création de vos <span class="text-emerald-300">espaces verts</span> à Rodez
+        </h1>
+
+        <p class="text-base sm:text-lg lg:text-xl text-emerald-50/90 leading-relaxed mb-10 max-w-2xl">
+          Tonte de pelouse, taille de haies, élagage, débroussaillage et aménagement paysager. Un travail soigné et ponctuel pour des extérieurs impeccables toute l'année.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="#devis" class="inline-flex items-center justify-center gap-2 bg-leaf hover:bg-leafHover text-white font-semibold px-7 py-4 rounded-full shadow-lg shadow-emerald-950/30 transition-all hover:-translate-y-0.5 text-center">
+            Demander un devis gratuit
+          </a>
+          <a href="tel:0786269251" class="inline-flex items-center justify-center gap-2 bg-white/15 hover:bg-white/25 border border-white/30 text-white font-semibold px-7 py-4 rounded-full backdrop-blur-sm transition-all text-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+            </svg>
+            07 86 26 92 51
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Nos Services -->
+  <section id="services" class="py-20 sm:py-28 bg-sage">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+        <span class="text-leaf font-semibold text-sm uppercase tracking-widest">Nos prestations</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-forestDark mt-2">
+          Tout pour entretenir et embellir votre jardin
+        </h2>
+        <p class="text-slate-600 mt-4 text-base sm:text-lg">
+          Interventions ponctuelles ou contrats d'entretien réguliers pour les particuliers et professionnels.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+        <!-- Service 1 -->
+        <div class="reveal bg-white rounded-3xl overflow-hidden border border-emerald-900/10 shadow-sm hover:shadow-xl transition-all duration-300 group">
+          <div class="h-48 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1592419044706-39796d40f98c?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/600x400/14532d/ffffff?text=Tonte+%26+Pelouse'" alt="Tonte et entretien de pelouse" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          </div>
+          <div class="p-6">
+            <h3 class="font-display font-bold text-xl text-forestDark mb-2">Tonte &amp; Pelouse</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Tonte régulière, scarification, désherbage, ramassage de feuilles et évacuation des déchets verts.
+            </p>
+          </div>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="reveal bg-white rounded-3xl overflow-hidden border border-emerald-900/10 shadow-sm hover:shadow-xl transition-all duration-300 group">
+          <div class="h-48 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1598902108854-10e335adac99?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/600x400/14532d/ffffff?text=Taille+de+haies'" alt="Taille de haies et arbustes" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          </div>
+          <div class="p-6">
+            <h3 class="font-display font-bold text-xl text-forestDark mb-2">Taille de haies</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Taille précise de haies, arbustes, rosiers et fruitiers pour des extérieurs nets et structurés.
+            </p>
+          </div>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="reveal bg-white rounded-3xl overflow-hidden border border-emerald-900/10 shadow-sm hover:shadow-xl transition-all duration-300 group">
+          <div class="h-48 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/600x400/14532d/ffffff?text=Cr%C3%A9ation+paysag%C3%A8re'" alt="Création et aménagement paysager" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          </div>
+          <div class="p-6">
+            <h3 class="font-display font-bold text-xl text-forestDark mb-2">Aménagement</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Création de massifs, plantations, paillage, bordures et engazonnement adaptés à votre terrain.
+            </p>
+          </div>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="reveal bg-white rounded-3xl overflow-hidden border border-emerald-900/10 shadow-sm hover:shadow-xl transition-all duration-300 group">
+          <div class="h-48 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/600x400/14532d/ffffff?text=D%C3%A9broussaillage'" alt="Élagage et débroussaillage" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          </div>
+          <div class="p-6">
+            <h3 class="font-display font-bold text-xl text-forestDark mb-2">Débroussaillage</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Remise en état de terrains en friche, petit élagage, abattage délicat et nettoyage complet.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Engagements -->
+  <section id="engagements" class="py-20 sm:py-24 bg-forestDark text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div class="reveal">
+          <span class="text-emerald-300 font-semibold text-sm uppercase tracking-widest">Pourquoi nous choisir ?</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl mt-2 mb-6 leading-tight">
+            Un artisan local à votre écoute à Rodez
+          </h2>
+          <p class="text-emerald-100/90 leading-relaxed text-base sm:text-lg mb-8">
+            Avec <strong>Vaysse Jardinier Paysagiste</strong>, vous bénéficiez d'un interlocuteur unique qui respecte votre budget, vos délais et l'équilibre naturel de votre jardin.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-white/15">
+            <div>
+              <div class="font-display font-extrabold text-2xl text-emerald-300">Gratuit</div>
+              <div class="text-sm text-emerald-100/75 mt-1">Devis &amp; déplacement</div>
+            </div>
+            <div>
+              <div class="font-display font-extrabold text-2xl text-white">Soigné</div>
+              <div class="text-sm text-emerald-100/75 mt-1">Chantier rendu propre</div>
+            </div>
+            <div>
+              <div class="font-display font-extrabold text-2xl text-white">Réactif</div>
+              <div class="text-sm text-emerald-100/75 mt-1">Réponse rapide par tel.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="rounded-3xl overflow-hidden shadow-2xl border border-white/15">
+            <img src="https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e?auto=format&fit=crop&w=1000&q=80" onerror="this.src='https://placehold.co/1000x700/14532d/ffffff?text=Vaysse+Paysagiste'" alt="Jardin entretenu à Rodez" class="w-full h-80 sm:h-96 object-cover" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Zone d'intervention & Formulaire de devis -->
+  <section id="zone" class="py-20 sm:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Zone & Coordonnées -->
+        <div class="lg:col-span-5 reveal bg-sage rounded-3xl p-8 border border-emerald-900/10">
+          <span class="text-leaf font-semibold text-xs uppercase tracking-widest">Intervention locale</span>
+          <h3 class="font-display font-bold text-2xl text-forestDark mt-1 mb-6">Rodez &amp; Alentours</h3>
+
+          <p class="text-slate-600 text-sm leading-relaxed mb-6">
+            Nous nous déplaçons rapidement sur <strong>Rodez</strong>, <strong>Onet-le-Château</strong>, <strong>Luc-la-Primaube</strong>, <strong>Olemps</strong>, <strong>Sébazac-Concourès</strong> et les communes voisines de l'Aveyron.
+          </p>
+
+          <div class="space-y-4 border-t border-emerald-900/10 pt-6 mb-7">
+            <div>
+              <div class="text-xs font-semibold text-leaf uppercase tracking-wider">Téléphone / SMS</div>
+              <a href="tel:0786269251" class="font-display font-extrabold text-2xl text-forestDark hover:text-leaf transition-colors mt-1 block">
+                07 86 26 92 51
+              </a>
+            </div>
+            <div>
+              <div class="text-xs font-semibold text-leaf uppercase tracking-wider">Horaires indicatifs</div>
+              <p class="text-sm font-medium text-slate-700 mt-1">Du lundi au samedi • Devis gratuit sur rendez-vous</p>
+            </div>
+          </div>
+
+          <a href="tel:0786269251" class="w-full inline-flex items-center justify-center gap-2 bg-forestDark hover:bg-forest text-white font-semibold py-3.5 px-6 rounded-full transition-colors">
+            Appeler maintenant
+          </a>
+        </div>
+
+        <!-- Formulaire -->
+        <div id="devis" class="lg:col-span-7 reveal bg-white rounded-3xl p-8 shadow-lg shadow-slate-900/5 border border-slate-200/80">
+          <h3 class="font-display font-bold text-2xl text-forestDark mb-2">Demander un devis gratuit</h3>
+          <p class="text-slate-500 text-sm mb-7">Décrivez vos travaux de jardinage, réponse rapide (simulation de maquette).</p>
+
+          <div id="form-success" class="hidden mb-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm">
+            <strong>Merci !</strong> Votre demande de devis a bien été simulée. Vaysse Jardinier Paysagiste vous recontactera rapidement.
+          </div>
+
+          <form id="quote-form" class="space-y-5" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="nom" class="block text-sm font-semibold text-slate-700 mb-1.5">Nom complet *</label>
+                <input type="text" id="nom" required placeholder="Ex : Jean Martin" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-leaf focus:ring-2 focus:ring-emerald-200 outline-none" />
+              </div>
+              <div>
+                <label for="tel" class="block text-sm font-semibold text-slate-700 mb-1.5">Téléphone *</label>
+                <input type="tel" id="tel" required placeholder="06 00 00 00 00" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-leaf focus:ring-2 focus:ring-emerald-200 outline-none" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="commune" class="block text-sm font-semibold text-slate-700 mb-1.5">Commune</label>
+                <input type="text" id="commune" placeholder="Ex : Rodez, Onet-le-Château..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-leaf focus:ring-2 focus:ring-emerald-200 outline-none" />
+              </div>
+              <div>
+                <label for="prestation" class="block text-sm font-semibold text-slate-700 mb-1.5">Type de besoin</label>
+                <select id="prestation" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:border-leaf focus:ring-2 focus:ring-emerald-200 outline-none">
+                  <option>Tonte / Entretien de pelouse</option>
+                  <option>Taille de haies / arbustes</option>
+                  <option>Débroussaillage / Nettoyage</option>
+                  <option>Aménagement paysager</option>
+                  <option>Autre demande</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="details" class="block text-sm font-semibold text-slate-700 mb-1.5">Détails des travaux *</label>
+              <textarea id="details" rows="4" required placeholder="Ex : Environ 300 m² de pelouse à tondre et 20 m de haie à tailler..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-leaf focus:ring-2 focus:ring-emerald-200 outline-none resize-none"></textarea>
+            </div>
+
+            <p id="form-error" class="hidden text-sm font-medium text-red-600">Veuillez remplir tous les champs obligatoires (*).</p>
+
+            <button type="submit" class="inline-flex items-center justify-center gap-2 bg-leaf hover:bg-leafHover text-white font-semibold px-8 py-3.5 rounded-full shadow-md shadow-green-700/20 transition-all hover:-translate-y-0.5">
+              Envoyer ma demande
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Pied de page -->
+  <footer class="bg-forestDark text-emerald-100/75 py-10 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm">
+      <div>
+        <span class="font-display font-bold text-lg text-white">Vaysse Jardinier Paysagiste</span>
+        <span class="mx-2 text-emerald-400">•</span>
+        <span>Rodez &amp; Aveyron — 07 86 26 92 51</span>
+      </div>
+      <div class="text-xs text-emerald-100/50">
+        © 2026 Vaysse Jardinier Paysagiste — Maquette de démonstration
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Menu mobile
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    const iOpen = document.getElementById('icon-open');
+    const iClose = document.getElementById('icon-close');
+    if (btn && menu) {
+      btn.addEventListener('click', () => {
+        menu.classList.toggle('hidden');
+        iOpen.classList.toggle('hidden');
+        iClose.classList.toggle('hidden');
+      });
+      menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+        menu.classList.add('hidden');
+        iOpen.classList.remove('hidden');
+        iClose.classList.add('hidden');
+      }));
+    }
+
+    // Animations au défilement
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Formulaire simulé
+    const form = document.getElementById('quote-form');
+    const ok = document.getElementById('form-success');
+    const err = document.getElementById('form-error');
+    if (form) {
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        err.classList.add('hidden');
+        const nom = document.getElementById('nom').value.trim();
+        const tel = document.getElementById('tel').value.trim();
+        const details = document.getElementById('details').value.trim();
+        if (!nom || !tel || !details) {
+          err.classList.remove('hidden');
+          return;
+        }
+        ok.classList.remove('hidden');
+        form.reset();
+        ok.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    }
+  </script>
+</body>
+</html>
